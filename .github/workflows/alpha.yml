@@ -34,6 +34,8 @@ jobs:
         with:
           submodules: recursive
           fetch-depth: 0
+          # nightly 등 릴리스 태그 푸시에 workflows 권한이 필요할 수 있다. 시크릿이 없으면 기본 토큰을 쓴다.
+          token: ${{ secrets.WORKFLOW_TOKEN || github.token }}
 
       - name: Find Last Successful commit
         run: |
