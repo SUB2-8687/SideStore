@@ -104,6 +104,7 @@ final class TabBarController: UITabBarController
         
         let sourcesNavigationController = self.viewControllers![Tab.sources.rawValue] as! UINavigationController
         self.sourcesViewController = sourcesNavigationController.viewControllers.first as? SourcesViewController
+        InterfaceLocalizer.applyTabBarTitles(to: self)
         
         self.configureSidebarIfNeeded()
     }
@@ -119,6 +120,9 @@ final class TabBarController: UITabBarController
         super.viewDidLayoutSubviews()
         self.installSentinelIfNeeded()
         self.reassertTitleMode()
+        // UIKit may restore the storyboard tab item during navigation transitions.
+        // Reassert localized titles after layout so the Settings label cannot disappear.
+        InterfaceLocalizer.applyTabBarTitles(to: self)
     }
     
     override func viewDidAppear(_ animated: Bool)
@@ -143,10 +147,10 @@ final class TabBarController: UITabBarController
         {
             UserDefaults.standard.set(false, forKey: Self.tabGroupNoticeKey)
             
-            let alert = UIAlertController(title: "Sidebar tab group disabled",
-                                          message: "The grouped sidebar didn't work on the last launch (a crash or empty content), so it was switched off and flat tabs are used. Drag-to-reorder in the sidebar is unavailable.",
+            let alert = UIAlertController(title: NSLocalizedString("Sidebar tab group disabled", comment: ""),
+                                          message: NSLocalizedString("The grouped sidebar didn't work on the last launch (a crash or empty content), so it was switched off and flat tabs are used. Drag-to-reorder in the sidebar is unavailable.", comment: ""),
                                           preferredStyle: .alert)
-            alert.addAction(UIAlertAction(title: "OK", style: .cancel))
+            alert.addAction(UIAlertAction(title: NSLocalizedString("OK", comment: ""), style: .cancel))
             self.present(alert, animated: true)
         }
         
